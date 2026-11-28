@@ -2585,6 +2585,8 @@ export type Database = {
           address: string | null
           allergies: string | null
           amount_paid: number | null
+          archived_at: string | null
+          archived_by: string | null
           avatar_url: string | null
           blood_type: string | null
           created_at: string | null
@@ -2617,6 +2619,8 @@ export type Database = {
           address?: string | null
           allergies?: string | null
           amount_paid?: number | null
+          archived_at?: string | null
+          archived_by?: string | null
           avatar_url?: string | null
           blood_type?: string | null
           created_at?: string | null
@@ -2649,6 +2653,8 @@ export type Database = {
           address?: string | null
           allergies?: string | null
           amount_paid?: number | null
+          archived_at?: string | null
+          archived_by?: string | null
           avatar_url?: string | null
           blood_type?: string | null
           created_at?: string | null
@@ -4575,6 +4581,10 @@ export type Database = {
       }
       seed_accounting_categories: { Args: never; Returns: number }
       set_active_school: { Args: { p_school_id: string }; Returns: boolean }
+      set_student_archived: {
+        Args: { _archived: boolean; _id: string }
+        Returns: undefined
+      }
       set_user_role: {
         Args: { new_role: string; target_user_id: string }
         Returns: undefined

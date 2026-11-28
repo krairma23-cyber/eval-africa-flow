@@ -14,7 +14,7 @@ import { AddStudentDialog } from "@/components/forms/AddStudentDialog";
 import { ImportStudentsDialog } from "@/components/forms/ImportStudentsDialog";
 import { EditStudentDialog } from "@/components/forms/EditStudentDialog";
 import { EnrollStudentDialog } from "@/components/forms/EnrollStudentDialog";
-import { Pencil, UserPlus, DollarSign, Check, X, Mail, Trash2, Receipt } from "lucide-react";
+import { Pencil, UserPlus, DollarSign, Check, X, Mail, Trash2, Receipt, Archive, ArchiveRestore } from "lucide-react";
 import { DeleteConfirmButton } from "@/components/shared/DeleteConfirmButton";
 import { SendParentPortalLinkDialog } from "@/components/forms/SendParentPortalLinkDialog";
 import { ManagePaymentDialog } from "@/components/forms/ManagePaymentDialog";
@@ -45,6 +45,8 @@ interface Student {
   payment_method?: string;
   payment_due_date?: string;
   payment_notes?: string;
+  archived_at?: string | null;
+  assessment_results?: Array<{ count: number }>;
   enrollments: Array<{
     classroom_id: string;
     classrooms: {
@@ -67,19 +69,35 @@ export default function Students() {
   const [selectedGradeLevel, setSelectedGradeLevel] = useState<string>("all");
   const [selectedPaymentStatus, setSelectedPaymentStatus] = useState<string>("all");
   const [sendingReminders, setSendingReminders] = useState(false);
+  const [showArchived, setShowArchived] = useState(false);
   const { toast } = useToast();
   const { t } = useLanguage();
 
   useEffect(() => {
     fetchStudents();
-  }, []);
+  }, [showArchived]);
+
+  const toggleArchive = async (student: Student, archive: boolean) => {
+    const name = `${student.first_name} ${student.last_name}`;
+    if (!window.confirm(archive
+      ? `Archiver ${name} ? L'élève disparaîtra des listes et ne comptera plus dans votre forfait. Ses notes et leur historique sont conservés.`
+      : `Restaurer ${name} dans la liste des élèves ?`)) return;
+    const { error } = await supabase.rpc('set_student_archived' as never, { _id: student.id, _archived: archive } as never);
+    if (error) {
+      toast({ title: "Erreur", description: error.message, variant: "destructive" });
+      return;
+    }
+    toast({ title: archive ? "Élève archivé" : "Élève restauré", description: name });
+    fetchStudents();
+  };
 
   const fetchStudents = async () => {
     try {
-      const { data, error } = await fetchAllRows((from, to) => supabase
+      const { data, error } = await fetchAllRows((from, to) => { const base = supabase
         .from('students')
         .select(`
           *,
+          assessment_results(count),
           enrollments(
             classroom_id,
             classrooms(
@@ -89,9 +107,12 @@ export default function Students() {
             )
           )
         `)
+        ;
+        const filtered = showArchived ? base.not('archived_at', 'is', null) : base.is('archived_at', null);
+        return filtered
         .order('created_at', { ascending: false })
         .order('id')
-        .range(from, to));
+        .range(from, to); });
 
       if (error) {
         await logError('Failed to fetch students', error, {
@@ -406,6 +427,14 @@ export default function Students() {
             onChange={(e) => setSearchTerm(e.target.value)}
             className="w-full sm:max-w-sm"
           />
+          <Button
+            variant={showArchived ? "default" : "outline"}
+            size="sm"
+            onClick={() => { setLoading(true); setShowArchived(!showArchived); }}
+          >
+            <Archive className="h-4 w-4 mr-1" />
+            {showArchived ? "Voir les élèves actifs" : "Archivés"}
+          </Button>
         </div>
 
         <Card className="overflow-hidden">
@@ -813,11 +842,22 @@ export default function Students() {
                       <div></div>
                     )}
                   </div>
+                  {student.archived_at ? (
+                    <Button variant="outline" size="sm" className="w-full h-7 sm:h-8 text-xs px-2" onClick={() => toggleArchive(student, false)}>
+                      <ArchiveRestore className="h-3 w-3 mr-1 flex-shrink-0" />
+                      <span className="truncate">Restaurer</span>
+                    </Button>
+                  ) : (student.assessment_results?.[0]?.count ?? 0) > 0 ? (
+                    <Button variant="outline" size="sm" className="w-full h-7 sm:h-8 text-xs px-2" onClick={() => toggleArchive(student, true)}>
+                      <Archive className="h-3 w-3 mr-1 flex-shrink-0" />
+                      <span className="truncate">Archiver</span>
+                    </Button>
+                  ) : (
                   <DeleteConfirmButton
                     table="students"
                     id={student.id}
                     itemLabel={`l'élève ${student.first_name} ${student.last_name}`}
-                    description={`Supprimer ${student.first_name} ${student.last_name} ? L'inscription, les notes, les présences et paiements liés seront également supprimés.`}
+                    description={`Supprimer ${student.first_name} ${student.last_name} ? L'inscription, les présences et paiements liés seront également supprimés.`}
                     onDeleted={fetchStudents}
                     variant="outline"
                     size="sm"
@@ -826,6 +866,7 @@ export default function Students() {
                     <Trash2 className="h-3 w-3 mr-1 flex-shrink-0" />
                     <span className="truncate">Supprimer</span>
                   </DeleteConfirmButton>
+                  )}
                 </div>
               </CardContent>
             </Card>
