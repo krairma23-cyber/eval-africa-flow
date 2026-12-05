@@ -1,5 +1,10 @@
 # Roadmap
 
+## Nettoyage des doublons
+- [x] Vérifier et retirer les anciens composants non référencés
+- [x] Regrouper le défilement par ancre identique entre l’accueil et À propos
+- [x] Vérifier les tests, la navigation et l’absence d’erreurs (17 tests réussis, ancres et clic vérifiés)
+
 ## Verrouillage des notes
 - [x] Verrouiller les notes en base et imposer une correction motivée par la direction
 - [x] Enregistrer un audit immuable et isolé par école, avec alertes de changements suspects

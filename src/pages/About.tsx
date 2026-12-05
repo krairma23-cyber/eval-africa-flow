@@ -18,8 +18,8 @@ import {
   Mail,
   Sparkles
 } from "lucide-react";
-import { useEffect } from "react";
-import { useLocation, useNavigate } from "react-router-dom";
+import { useNavigate } from "react-router-dom";
+import { useHashScroll } from "@/hooks/useHashScroll";
 import { useLanguage } from "@/contexts/LanguageContext";
 import { LanguageSwitcher } from "@/components/ui/LanguageSwitcher";
 import Seo from "@/components/Seo";
@@ -28,20 +28,8 @@ import { SocialLinks } from "@/components/features/SocialLinks";
 
 export default function About() {
   const navigate = useNavigate();
-  const location = useLocation();
   const { language } = useLanguage();
-
-  useEffect(() => {
-    const id = location.hash.replace("#", "");
-    if (!id) return;
-    const t = window.setTimeout(() => {
-      const el = document.getElementById(id);
-      if (!el) return;
-      const y = el.getBoundingClientRect().top + window.scrollY - 80;
-      window.scrollTo({ top: y, behavior: "smooth" });
-    }, 50);
-    return () => window.clearTimeout(t);
-  }, [location.hash, location.key]);
+  useHashScroll();
 
   const problems = language === 'fr' ? [
     {
