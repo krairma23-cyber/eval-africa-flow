@@ -1,0 +1,27 @@
+# EvalScol Africa
+
+> Plateforme de gestion scolaire pour les établissements d’Afrique francophone : élèves, notes, bulletins, suivi des parents et frais de scolarité.
+
+EvalScol Africa propose un essai gratuit de 14 jours. Les notes sont verrouillées après saisie et les corrections font l’objet d’un audit. Le Palmarès présente un Top 10 public des écoles par trimestre et par pays. La plateforme est conçue par l’entreprise 2KK Technologie.
+
+## Pages
+
+- [Accueil](https://evalscolafrica.siteteck.com/): présentation de la plateforme de gestion scolaire.
+- [À propos](https://evalscolafrica.siteteck.com/about): entreprise et coordonnées.
+- [Tarification](https://evalscolafrica.siteteck.com/pricing): forfaits, essai et facturation mensuelle ou annuelle.
+- [Palmarès](https://evalscolafrica.siteteck.com/palmares): classement public des écoles lauréates.
+
+## Documentation
+
+- [Guide d’utilisation](https://evalscolafrica.siteteck.com/guide): organisation et gestion scolaire.
+- [Premiers pas](https://evalscolafrica.siteteck.com/getting-started): prise en main de la plateforme.
+- [Manuel utilisateur](https://evalscolafrica.siteteck.com/user-manual): documentation des fonctionnalités.
+- [Guide parent](https://evalscolafrica.siteteck.com/parent-guide): informations destinées aux parents.
+- [Documentation API](https://evalscolafrica.siteteck.com/api-docs): documentation publique des intégrations.
+
+## Optional
+
+- [Confidentialité](https://evalscolafrica.siteteck.com/privacy-policy): politique de confidentialité.
+- [Conditions générales d’utilisation](https://evalscolafrica.siteteck.com/cgu): conditions d’utilisation.
+- [Mentions légales](https://evalscolafrica.siteteck.com/mentions-legales): informations légales.
+- [Cookies](https://evalscolafrica.siteteck.com/cookies): politique relative aux cookies.

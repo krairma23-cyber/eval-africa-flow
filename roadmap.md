@@ -1,5 +1,10 @@
 # Roadmap
 
+## Découverte publique
+- [x] Corriger le sitemap statique sans inclure les pages privées ou inexistantes
+- [x] Ajouter llms.txt avec des liens vers les pages publiques
+- [x] Vérifier les fichiers servis et les tests de découverte (14 pages, 4 tests réussis)
+
 ## Nettoyage des doublons
 - [x] Vérifier et retirer les anciens composants non référencés
 - [x] Regrouper le défilement par ancre identique entre l’accueil et À propos
