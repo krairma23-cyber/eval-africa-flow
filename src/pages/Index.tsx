@@ -14,6 +14,7 @@ import { useLanguage } from "@/contexts/LanguageContext";
 import { FACEBOOK_URL, WHATSAPP_URL } from "@/components/features/SocialLinks";
 import logo2kk from "@/assets/2kk-technologie-logo-phoenix.png.asset.json";
 import Seo from "@/components/Seo";
+import { PUBLIC_FAQ } from "@/lib/publicFaq";
 import { MotionReveal } from "@/components/motion/MotionReveal";
 import { motion, useReducedMotion } from "framer-motion";
 
@@ -171,6 +172,7 @@ const Index = () => {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   useHashScroll();
   const c = language === "fr" ? COPY.fr : COPY.en;
+  const faq = language === "fr" ? PUBLIC_FAQ.fr : PUBLIC_FAQ.en;
 
   const navLinks: { label: string; to: string; compact?: boolean }[] = [
     { label: c.nav.home, to: "/" },
@@ -502,6 +504,23 @@ const Index = () => {
                     <GraduationCap className="h-4 w-4 text-primary" aria-hidden="true" />
                     {partner}
                   </div>
+                ))}
+              </div>
+            </div>
+          </section>
+        </MotionReveal>
+
+        {/* ===== Questions and answers ===== */}
+        <MotionReveal>
+          <section id="questions" className="py-14 lg:py-20">
+            <div className="container mx-auto px-4 max-w-4xl">
+              <h2 className="text-2xl lg:text-4xl font-bold text-center text-foreground mb-10 leading-tight">{faq.title}</h2>
+              <div className="space-y-4">
+                {faq.items.map((item) => (
+                  <article key={item.q} className="rounded-xl border border-border bg-card p-6 shadow-sm">
+                    <h3 className="font-semibold text-foreground mb-2">{item.q}</h3>
+                    <p className="text-sm text-muted-foreground leading-relaxed">{item.a}</p>
+                  </article>
                 ))}
               </div>
             </div>

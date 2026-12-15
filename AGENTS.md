@@ -8,3 +8,4 @@
 - Grades lock on first save; use the atomic grade RPC for initial entries and school-admin corrections with a reason and expected version, backed by immutable trigger audit and irreversible term closure — why: browser bypasses must not enable silent grade manipulation.
 - Public pages use `useHashScroll` for anchor navigation — why: one shared implementation preserves identical timing and header offset.
 - Keep the static sitemap and llms.txt limited to existing public content routes; exclude authentication and private surfaces — why: discovery files must never advertise tenant data or obsolete routes.
+- Home FAQ text lives in `src/lib/publicFaq.ts`; the FAQ data block in `index.html` and prices in `public/llms-full.txt` must match it (checked by `tests/discovery.test.ts`) — why: answer engines must read the same facts visitors see.

@@ -1,0 +1,103 @@
+# EvalScol Africa
+
+> Plateforme en ligne de gestion scolaire pour les écoles d'Afrique francophone : élèves, enseignants, notes, bulletins, portail parent et frais de scolarité par mobile money. Conçue par l'entreprise 2KK Technologie.
+
+Site officiel : https://evalscolafrica.siteteck.com/
+
+## En bref
+
+- Type : logiciel de gestion scolaire en ligne (SaaS), sans installation, utilisable sur ordinateur, tablette et téléphone.
+- Public : écoles primaires, collèges, lycées et groupes scolaires d'Afrique francophone.
+- Pays : Côte d'Ivoire, Sénégal, Bénin, Togo et toute l'Afrique francophone.
+- Siège : Abidjan, Côte d'Ivoire. Bureau à Dakar, Sénégal.
+- Concepteur : 2KK Technologie.
+- Langues de l'interface : français et anglais.
+- Essai : gratuit pendant 14 jours, jusqu'à 50 élèves.
+
+## Tarifs
+
+Tous les prix sont en francs CFA (FCFA, XOF).
+
+| Forfait | Prix mensuel | Prix annuel | Élèves |
+| --- | --- | --- | --- |
+| Gratuit (essai 14 jours) | 0 FCFA | — | Jusqu'à 50 |
+| Standard | 29 990 FCFA | 329 890 FCFA | Jusqu'à 300 |
+| Professional | 59 990 FCFA | 659 890 FCFA | Jusqu'à 1000 |
+| Enterprise | 149 990 FCFA | 1 649 890 FCFA | Illimité |
+
+En facturation annuelle, 1 mois est offert : 11 mois payés pour 12 mois d'accès.
+Offre de lancement : 1 mois offert pour les 5 premières écoles abonnées.
+Détail des forfaits : https://evalscolafrica.siteteck.com/pricing
+
+## Fonctionnalités
+
+- Élèves : fiches complètes, inscription par classe, import depuis Excel, suivi des frais de scolarité.
+- Enseignants : invitation individuelle par email, attribution des matières et des classes, plusieurs écoles possibles avec un seul compte.
+- Évaluations : types d'évaluation et coefficients configurables, notes sur 20, moyennes et classements calculés automatiquement.
+- Bulletins : bulletins PDF par élève ou par classe, avec le logo et le nom de l'école.
+- Portail parent : notes, absences et bulletins consultables en ligne, plusieurs enfants par compte, emails en cas de nouveau bulletin, d'absence ou d'impayé.
+- Paiements : Orange Money, MTN Money, Moov Money, Visa et Mastercard via Paystack, avec reçus PDF.
+- Comptabilité de l'école : recettes, dépenses et catégories.
+- Intelligence artificielle : aide à la création d'évaluations et de rapports, détection des élèves à risque.
+- Statistiques : tableaux de bord par classe, par matière et par période.
+
+## Verrouillage et audit des notes
+
+EvalScol protège les élèves contre les pressions et le chantage aux notes.
+- Chaque note est verrouillée dès sa saisie.
+- Seule la direction de l'école peut corriger une note, avec un motif obligatoire.
+- Chaque correction est enregistrée dans un journal qui ne peut pas être modifié : ancienne note, nouvelle note, auteur, date et heure, motif.
+- La direction dispose d'un journal d'audit qui signale les changements suspects.
+- Une période clôturée ne peut plus être modifiée.
+
+## Palmarès des écoles
+
+Le Palmarès classe les écoles abonnées par trimestre et par pays. Seul le Top 10 est public ; les autres écoles voient leur score sur 100 et leur rang en privé, avec des conseils pour progresser. Le score tient compte de la réussite pédagogique, de la ponctualité des bulletins et de l'engagement des parents. Le classement du 3e trimestre est le palmarès officiel de l'année.
+Page publique : https://evalscolafrica.siteteck.com/palmares
+
+## Sécurité et confidentialité
+
+- Les données de chaque école sont isolées de celles des autres établissements.
+- Accès par rôle : direction, enseignant, parent.
+- Connexions chiffrées et sauvegardes quotidiennes.
+- Les cookies de mesure d'audience et de publicité ne sont activés qu'après accord du visiteur.
+- Politique de confidentialité : https://evalscolafrica.siteteck.com/privacy-policy
+
+## Questions fréquentes
+
+### Qu'est-ce qu'EvalScol Africa ?
+Une plateforme en ligne de gestion scolaire conçue pour les écoles d'Afrique francophone : élèves, enseignants, notes, bulletins PDF, portail parent et paiement des frais de scolarité par mobile money.
+
+### Combien coûte EvalScol Africa ?
+L'essai est gratuit pendant 14 jours. Ensuite : Standard 29 990 FCFA/mois, Professional 59 990 FCFA/mois, Enterprise 149 990 FCFA/mois. En facturation annuelle, 1 mois est offert.
+
+### Comment EvalScol empêche-t-il la manipulation des notes ?
+Les notes sont verrouillées dès la saisie. Toute correction passe par la direction, exige un motif et reste tracée dans un journal d'audit.
+
+### Quels modes de paiement sont acceptés ?
+Orange Money, MTN Money, Moov Money, Visa et Mastercard, via Paystack.
+
+### Faut-il installer un logiciel ?
+Non. Un navigateur et une connexion internet suffisent, même avec un débit faible.
+
+### Combien de temps dure l'essai gratuit ?
+14 jours, jusqu'à 50 élèves.
+
+## Contact
+
+- Email : support@siteteck.com
+- Téléphone et WhatsApp : +225 01 01 82 13 29 (https://wa.me/2250101821329)
+- Facebook : https://www.facebook.com/profile.php?id=61585093164850
+- Horaires : du lundi au vendredi, de 8h à 18h GMT
+
+## Pages utiles
+
+- [Accueil](https://evalscolafrica.siteteck.com/)
+- [À propos](https://evalscolafrica.siteteck.com/about)
+- [Tarification](https://evalscolafrica.siteteck.com/pricing)
+- [Palmarès](https://evalscolafrica.siteteck.com/palmares)
+- [Guide d'utilisation](https://evalscolafrica.siteteck.com/guide)
+- [Premiers pas](https://evalscolafrica.siteteck.com/getting-started)
+- [Manuel utilisateur](https://evalscolafrica.siteteck.com/user-manual)
+- [Guide parent](https://evalscolafrica.siteteck.com/parent-guide)
+- [Conditions générales d'utilisation](https://evalscolafrica.siteteck.com/cgu)

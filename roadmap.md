@@ -5,6 +5,11 @@
 - [x] Ajouter llms.txt avec des liens vers les pages publiques
 - [x] Vérifier les fichiers servis et les tests de découverte (14 pages, 4 tests réussis)
 
+## Assistants IA (AEO)
+- [x] Ajouter llms-full.txt, ouvrir robots.txt aux assistants IA sans les espaces privés
+- [x] Ajouter les questions-réponses visibles sur l’accueil, alignées avec les données de la page
+- [x] Créditer 2KK Technologie et les fonctions clés dans les données structurées
+
 ## Nettoyage des doublons
 - [x] Vérifier et retirer les anciens composants non référencés
 - [x] Regrouper le défilement par ancre identique entre l’accueil et À propos

@@ -9,4 +9,28 @@ Disallow: /set-password
 Disallow: /invitation/
 Disallow: /payment-callback
 Disallow: /parent-portal
+
+# Assistants et moteurs de réponse IA : pages publiques autorisées, espaces privés interdits.
+User-agent: GPTBot
+User-agent: OAI-SearchBot
+User-agent: ChatGPT-User
+User-agent: ClaudeBot
+User-agent: Claude-User
+User-agent: Claude-SearchBot
+User-agent: PerplexityBot
+User-agent: Perplexity-User
+User-agent: Google-Extended
+User-agent: Applebot-Extended
+User-agent: Bingbot
+Allow: /
+Disallow: /dashboard
+Disallow: /dashboard/
+Disallow: /command-center
+Disallow: /command-center/
+Disallow: /onboarding
+Disallow: /set-password
+Disallow: /invitation/
+Disallow: /payment-callback
+Disallow: /parent-portal
+
 Sitemap: https://evalscolafrica.siteteck.com/sitemap.xml
