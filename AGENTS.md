@@ -9,3 +9,4 @@
 - Public pages use `useHashScroll` for anchor navigation — why: one shared implementation preserves identical timing and header offset.
 - Keep the static sitemap and llms.txt limited to existing public content routes; exclude authentication and private surfaces — why: discovery files must never advertise tenant data or obsolete routes.
 - Home FAQ text lives in `src/lib/publicFaq.ts`; the FAQ data block in `index.html` and prices in `public/llms-full.txt` must match it (checked by `tests/discovery.test.ts`) — why: answer engines must read the same facts visitors see.
+- Derive search and installation icons from the EvalScol logo on opaque white square canvases; keep the favicon size declaration accurate — why: readable branding on dark search results without changing in-app logos.
