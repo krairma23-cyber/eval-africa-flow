@@ -110,7 +110,7 @@ export function AddStudentDialog({ onStudentAdded, children }: AddStudentDialogP
 
             const { count: studentCount } = await supabase
               .from('students')
-              .select('*', { count: 'exact', head: true })
+              .select('*', { count: 'exact', head: true }).is('archived_at', null)
               .eq('school_id', profile.school_id);
 
             const maxStudents = features?.max_students || 50;

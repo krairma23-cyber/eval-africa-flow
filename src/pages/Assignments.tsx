@@ -70,10 +70,11 @@ const Assignments = () => {
             id,
             status,
             enrollment_date,
-            student:students(first_name, last_name, student_number),
+            student:students!inner(first_name, last_name, student_number),
             classroom:classrooms(name),
             academic_year:academic_years(name)
           `)
+          .is("student.archived_at", null)
           .order("created_at", { ascending: false }),
       ]);
 

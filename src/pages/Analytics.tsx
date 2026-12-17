@@ -100,12 +100,12 @@ export default function Analytics() {
         enrollmentsRes,
         resultsRes
       ] = await Promise.all([
-        supabase.from('students').select('id, created_at', { count: 'exact' }).eq('school_id', profile.school_id),
+        supabase.from('students').select('id, created_at', { count: 'exact' }).is('archived_at', null).eq('school_id', profile.school_id),
         supabase.from('teachers').select('id, first_name, last_name', { count: 'exact' }).eq('school_id', profile.school_id),
         fetchAllRows((from, to) => supabase.from('classrooms').select('id, name').order('id').range(from, to)),
         fetchAllRows((from, to) => supabase.from('assessments').select('id, created_at, title').order('id').range(from, to)),
         supabase.from('subjects').select('id, name', { count: 'exact' }).eq('school_id', profile.school_id),
-        fetchAllRows((from, to) => supabase.from('enrollments').select('id, created_at, classroom_id').order('id').range(from, to)),
+        fetchAllRows((from, to) => supabase.from('enrollments').select('id, created_at, classroom_id, students!inner(id)').is('students.archived_at', null).order('id').range(from, to)),
         fetchAllRows((from, to) => supabase.from('assessment_results').select('id, score, assessment_id').order('id').range(from, to))
       ]);
 

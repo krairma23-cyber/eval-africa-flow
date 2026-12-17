@@ -50,7 +50,7 @@ export default function CCOverview() {
   const loadStats = async () => {
     const [schoolsRes, studentsRes, teachersRes] = await Promise.all([
       supabase.from("schools").select("id", { count: "exact", head: true }),
-      supabase.from("students").select("id", { count: "exact", head: true }),
+      supabase.from("students").select("id", { count: "exact", head: true }).is('archived_at', null),
       supabase.from("teachers").select("id", { count: "exact", head: true }),
     ]);
     setStats({

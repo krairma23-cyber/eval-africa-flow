@@ -86,7 +86,7 @@ export function ImportStudentsDialog({ onImported, children }: ImportStudentsDia
       setAcademicYearId(year?.id || null);
 
       const { data: features } = await (supabase.from("user_plan_features") as any).select("max_students").eq("user_id", user.id).maybeSingle();
-      const { count } = await supabase.from("students").select("*", { count: "exact", head: true }).eq("school_id", profile.school_id);
+      const { count } = await supabase.from("students").select("*", { count: "exact", head: true }).is('archived_at', null).eq("school_id", profile.school_id);
       setPlanInfo({ current: count || 0, max: features?.max_students || 50 });
     })();
   }, [open]);

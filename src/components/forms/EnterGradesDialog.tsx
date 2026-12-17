@@ -83,13 +83,14 @@ export function EnterGradesDialog({
         .from("enrollments")
         .select(`
           student_id,
-          students(
+          students!inner(
             id,
             student_number,
             first_name,
             last_name
           )
         `)
+        .is("students.archived_at", null)
         .eq("classroom_id", classroomId)
         .eq("status", "active")
         .order("student_id")

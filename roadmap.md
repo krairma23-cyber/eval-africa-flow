@@ -33,3 +33,8 @@
 ## Attente utilisateur
 - [ ] Tester le module privé dans l’aperçu avec une session directeur
 - [ ] Confirmer la pondération du score (50/25/25 utilisée en attendant)
+
+## Archivage des élèves — Project monitoring
+- [x] Contrôler la limite du forfait lors des restaurations, y compris les modifications directes
+- [x] Exclure les archivés des listes actives, des classes, de la saisie et des compteurs
+- [ ] Vérifier les régressions de restauration et les listes dans l’application

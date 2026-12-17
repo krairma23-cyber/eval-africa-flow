@@ -59,7 +59,7 @@ export function ViewClassStudentsDialog({ classroomId, classroomName, children }
       const { data, error } = await supabase
         .from("enrollments")
         .select(`
-          students (
+          students!inner (
             id,
             student_number,
             first_name,
@@ -69,6 +69,7 @@ export function ViewClassStudentsDialog({ classroomId, classroomName, children }
             parent_phone
           )
         `)
+        .is("students.archived_at", null)
         .eq("classroom_id", classroomId)
         .eq("status", "active");
 

@@ -40,7 +40,7 @@ export default function Dashboard() {
   const fetchDashboardStats = async () => {
     try {
       const [studentsResponse, teachersResponse, subjectsResponse, assessmentsResponse] = await Promise.all([
-        supabase.from('students').select('id', { count: 'exact', head: true }),
+        supabase.from('students').select('id', { count: 'exact', head: true }).is('archived_at', null),
         supabase.from('teachers').select('id', { count: 'exact', head: true }),
         supabase.from('subjects').select('id', { count: 'exact', head: true }),
         supabase.from('assessments').select('id', { count: 'exact', head: true }),

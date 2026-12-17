@@ -121,12 +121,14 @@ export default function Classrooms() {
           *,
           grade_levels(name),
           academic_years(name),
-          enrollments(id),
+          enrollments(id, students!inner(id)),
           classroom_subjects(
             id,
             subjects(name)
           )
         `)
+        .is("enrollments.students.archived_at", null)
+        .eq("enrollments.status", "active")
         .order("name");
 
       if (error) throw error;

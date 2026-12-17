@@ -85,6 +85,7 @@ export function ViewClassRankingsDialog({ classroomId, classroomName, children }
             last_name
           )
         `)
+        .is("students.archived_at", null)
         .eq("classroom_id", classroomId)
         .eq("status", "active");
 

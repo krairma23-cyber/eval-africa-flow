@@ -94,7 +94,7 @@ export default function Traction() {
       ] = await Promise.all([
         supabase.from("profiles").select("id, email, full_name, created_at", { count: "exact" }),
         supabase.from("schools").select("id", { count: "exact", head: true }),
-        supabase.from("students").select("id", { count: "exact", head: true }),
+        supabase.from("students").select("id", { count: "exact", head: true }).is('archived_at', null),
         supabase.from("teachers").select("id", { count: "exact", head: true }),
         supabase.from("enrollments").select("id", { count: "exact", head: true }),
         supabase.from("user_roles").select("role"),

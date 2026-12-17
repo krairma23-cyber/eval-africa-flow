@@ -40,7 +40,7 @@ export function usePlanLimits() {
       // Get current student count
       const { count: studentCount, error: countError } = await supabase
         .from('students')
-        .select('id', { count: 'exact', head: true });
+        .select('id', { count: 'exact', head: true }).is('archived_at', null);
 
       if (countError) {
         return;

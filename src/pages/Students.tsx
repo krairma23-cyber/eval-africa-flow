@@ -81,7 +81,7 @@ export default function Students() {
     const name = `${student.first_name} ${student.last_name}`;
     if (!window.confirm(archive
       ? `Archiver ${name} ? L'élève disparaîtra des listes et ne comptera plus dans votre forfait. Ses notes et leur historique sont conservés.`
-      : `Restaurer ${name} dans la liste des élèves ?`)) return;
+      : `Restaurer ${name} dans la liste des élèves ? Une place doit être disponible dans votre forfait.`)) return;
     const { error } = await supabase.rpc('set_student_archived' as never, { _id: student.id, _archived: archive } as never);
     if (error) {
       toast({ title: "Erreur", description: error.message, variant: "destructive" });
