@@ -37,4 +37,5 @@
 ## Archivage des élèves — Project monitoring
 - [x] Contrôler la limite du forfait lors des restaurations, y compris les modifications directes
 - [x] Exclure les archivés des listes actives, des classes, de la saisie et des compteurs
-- [ ] Vérifier les régressions de restauration et les listes dans l’application
+- [x] Vérifier les six règles de restauration en base (changements de test annulés), les 24 tests existants et les listes dans le navigateur avec des données simulées
+- [ ] Vérifier ces parcours avec une session direction réelle (connexion externe indisponible)
