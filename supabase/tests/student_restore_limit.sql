@@ -6,15 +6,16 @@ BEGIN
   SELECT p.school_id, p.user_id INTO sch, adm
   FROM public.profiles p
   JOIN public.user_roles r ON r.user_id=p.user_id AND r.role='admin'
-  JOIN public.user_plan_features f ON f.user_id=p.user_id
   WHERE (SELECT count(*) FROM public.students s WHERE s.school_id=p.school_id) >= 2
   LIMIT 1;
-  IF sch IS NULL THEN RAISE EXCEPTION 'Test needs an admin with plan features and two students'; END IF;
+  IF sch IS NULL THEN RAISE EXCEPTION 'Test needs an admin and two students'; END IF;
   SELECT id INTO first_student FROM public.students WHERE school_id=sch ORDER BY id LIMIT 1;
   SELECT id INTO second_student FROM public.students WHERE school_id=sch AND id<>first_student ORDER BY id LIMIT 1;
   BEGIN
     PERFORM set_config('request.jwt.claims',json_build_object('sub',adm,'role','authenticated')::text,true);
     PERFORM set_config('request.jwt.claim.sub',adm::text,true);
+    INSERT INTO public.user_plan_features(user_id,plan_id,max_students,unlimited_students)
+      VALUES(adm,'starter',1,false) ON CONFLICT (user_id) DO NOTHING;
     UPDATE public.user_plan_features f SET max_students=1, unlimited_students=false
       WHERE EXISTS(SELECT 1 FROM public.profiles p JOIN public.user_roles r ON r.user_id=p.user_id AND r.role='admin'
                    WHERE p.school_id=sch AND p.user_id=f.user_id);
