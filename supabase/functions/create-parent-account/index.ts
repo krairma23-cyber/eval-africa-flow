@@ -173,7 +173,8 @@ const handler = async (req: Request): Promise<Response> => {
     const { error: updateStudentError } = await supabaseAdmin
       .from("students")
       .update({ parent_user_id: parentUserId })
-      .eq("id", student_id);
+      .eq("id", student_id)
+      .eq("school_id", school_id);
 
     if (updateStudentError) {
     }
