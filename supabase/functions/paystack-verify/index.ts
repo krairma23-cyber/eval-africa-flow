@@ -1,6 +1,7 @@
 import { serve } from "https://deno.land/std@0.168.0/http/server.ts";
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2.57.4";
 import { z } from "https://deno.land/x/zod@v3.22.4/mod.ts";
+import { ownsPaymentReference } from "../_shared/payref.ts";
 
 const corsHeaders = {
   'Access-Control-Allow-Origin': '*',
@@ -64,6 +65,13 @@ serve(async (req) => {
 
     const { reference } = validated;
 
+    // Only the account that started this payment may ask about it (checked before contacting Paystack).
+    if (!(await ownsPaymentReference(reference, user.id))) {
+      return new Response(JSON.stringify({ error: 'Payment not found' }), {
+        status: 404, headers: { ...corsHeaders, 'Content-Type': 'application/json' }
+      });
+    }
+
     const paystackResponse = await fetch(
       `https://api.paystack.co/transaction/verify/${encodeURIComponent(reference)}`,
       {
@@ -79,7 +87,6 @@ serve(async (req) => {
       return new Response(
         JSON.stringify({
           error: 'Payment verification failed',
-          details: paystackData.message,
         }),
         { status: paystackResponse.status, headers: { ...corsHeaders, 'Content-Type': 'application/json' } }
       );

@@ -75,11 +75,20 @@ export default function BackupPanel() {
 
   const downloadBackup = async (backup: BackupRow) => {
     try {
+      // Downloaded with the signed-in session: no shareable link is ever created,
+      // so access stops the moment the administrator role is removed.
       const { data, error } = await supabase.storage
         .from("school-backups")
-        .createSignedUrl(backup.file_path, 120);
-      if (error || !data?.signedUrl) throw error ?? new Error("URL indisponible");
-      window.open(data.signedUrl, "_blank", "noopener");
+        .download(backup.file_path);
+      if (error || !data) throw error ?? new Error("Fichier indisponible");
+      const url = URL.createObjectURL(data);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = backup.file_path.split("/").pop() || "sauvegarde.json";
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
     } catch (error) {
       logError("Backup download failed", error, { component: "BackupPanel", action: "download" });
       toast({

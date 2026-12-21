@@ -165,7 +165,8 @@ async function backupSchool(schoolId: string, source: "cron" | "manual") {
     const purged = await purgeExpired(schoolId);
     return { schoolId, ok: true, rowCount, tablesCount, filePath, purged };
   } catch (e) {
-    const message = e instanceof Error ? e.message : "unknown error";
+    console.error("school-backup failed", schoolId, e instanceof Error ? e.message : e);
+    const message = "La sauvegarde n'a pas pu être générée.";
     await admin.from("school_backups").insert({
       school_id: schoolId,
       file_path: "",
@@ -226,7 +227,7 @@ Deno.serve(async (req) => {
     const result = await backupSchool(schoolId, "manual");
     return json(result, result.ok === false ? 500 : 200);
   } catch (e) {
-    const message = e instanceof Error ? e.message : "unknown error";
-    return json({ error: message }, 500);
+    console.error("school-backup error", e instanceof Error ? e.message : e);
+    return json({ error: "Erreur serveur" }, 500);
   }
 });

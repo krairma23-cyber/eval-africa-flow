@@ -42,14 +42,6 @@ serve(async (req) => {
         status: 401, headers: { ...corsHeaders, 'Content-Type': 'application/json' }
       });
     }
-    const { data: isAdmin } = await supabase.rpc('has_role', {
-      _user_id: caller.id, _role: 'admin'
-    });
-    if (!isAdmin) {
-      return new Response(JSON.stringify({ error: 'Forbidden: admin only' }), {
-        status: 403, headers: { ...corsHeaders, 'Content-Type': 'application/json' }
-      });
-    }
     // Caller's school — used to scope detection and notifications
     const { data: callerProfile } = await supabase
       .from('profiles').select('school_id').eq('user_id', caller.id).maybeSingle();
@@ -59,7 +51,15 @@ serve(async (req) => {
         status: 400, headers: { ...corsHeaders, 'Content-Type': 'application/json' }
       });
     }
-
+    // Must be an administrator of that very school
+    const { data: isAdmin } = await supabase.rpc('is_school_admin', {
+      p_school_id: callerSchoolId, p_user_id: caller.id
+    });
+    if (!isAdmin) {
+      return new Response(JSON.stringify({ error: 'Forbidden: admin only' }), {
+        status: 403, headers: { ...corsHeaders, 'Content-Type': 'application/json' }
+      });
+    }
 
     // Récupérer les résultats récents (3 derniers mois)
     const threeMonthsAgo = new Date();

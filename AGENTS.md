@@ -10,3 +10,7 @@
 - Keep the static sitemap and llms.txt limited to existing public content routes; exclude authentication and private surfaces — why: discovery files must never advertise tenant data or obsolete routes.
 - Home FAQ text lives in `src/lib/publicFaq.ts`; the FAQ data block in `index.html` and prices in `public/llms-full.txt` must match it (checked by `tests/discovery.test.ts`) — why: answer engines must read the same facts visitors see.
 - Derive search and installation icons from the EvalScol logo on opaque white square canvases; keep the favicon size declaration accurate — why: readable branding on dark search results without changing in-app logos.
+- Edge functions build links and redirects only with `_shared/origins.ts` (exact host list, no wildcard or localhost) and escape every value placed in email HTML — why: prevents diverted links and forged emails.
+- Paystack references are issued by `_shared/payref.ts` (signed for the initiating account) and checked before any Paystack verify call — why: users must not query payments they did not start.
+- Role-check SQL functions (`has_role`, `is_school_admin`, …) answer only about the caller unless run by a super admin or the server — why: roles of other accounts are private.
+- Parent access in RLS uses `parent_user_id` or `current_verified_email()`, never the raw JWT email — why: an unconfirmed address proves nothing.

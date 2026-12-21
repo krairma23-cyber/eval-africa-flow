@@ -724,9 +724,6 @@ export default function Reports() {
                             action: "report_card",
                             student_id: grade.student_id,
                             term_id: grade.term_id,
-                            average: Math.min(20, Math.max(0, Number(grade.overall_average) || 0)),
-                            rank: grade.rank,
-                            total: grade.total_students,
                           });
                           toast(res.sent
                             ? { title: "Parent prévenu", description: `Email envoyé pour le bulletin de ${grade.student_first_name}.` }

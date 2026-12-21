@@ -2,6 +2,7 @@ import { createClient } from "npm:@supabase/supabase-js@2";
 import { corsHeaders } from "npm:@supabase/supabase-js@2/cors";
 import { z } from "npm:zod@3.23.8";
 import { Resend } from "npm:resend@4.0.0";
+import { escapeHtml as esc, safeOrigin } from "../_shared/origins.ts";
 
 const json = (body: unknown, status = 200) =>
   new Response(JSON.stringify(body), { status, headers: { ...corsHeaders, "Content-Type": "application/json" } });
@@ -18,15 +19,6 @@ const Body = z.discriminatedUnion("action", [
   z.object({ action: z.literal("revoke"), invitation_id: z.string().uuid() }),
 ]);
 
-const ALLOWED_ORIGINS = [
-  "https://evalscolafrica.siteteck.com",
-  "https://evalscol-africa.lovable.app",
-];
-function safeOrigin(o: string) {
-  if (ALLOWED_ORIGINS.includes(o) || /^https:\/\/[a-z0-9-]+\.lovable\.app$/.test(o) || /^https:\/\/[a-z0-9-]+\.lovableproject\.com$/.test(o) || o.startsWith("http://localhost")) return o;
-  return ALLOWED_ORIGINS[0];
-}
-
 async function sha256(s: string) {
   const buf = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(s));
   return Array.from(new Uint8Array(buf)).map((b) => b.toString(16).padStart(2, "0")).join("");
@@ -36,7 +28,6 @@ function newToken() {
   crypto.getRandomValues(a);
   return btoa(String.fromCharCode(...a)).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
 }
-const esc = (s: string) => s.replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]!));
 
 async function sendEmail(to: string, firstName: string, schoolName: string, link: string) {
   const key = Deno.env.get("RESEND_API_KEY");
@@ -44,13 +35,13 @@ async function sendEmail(to: string, firstName: string, schoolName: string, link
   const { error } = await new Resend(key).emails.send({
     from: "EvalScol Africa <support@siteteck.com>",
     to: [to],
-    subject: `Invitation à rejoindre ${schoolName} sur EvalScol Africa`,
+    subject: `Invitation à rejoindre ${schoolName.replace(/[\r\n]+/g, " ")} sur EvalScol Africa`,
     html: `<div style="font-family:Arial,sans-serif;max-width:560px;margin:auto">
       <h2>Bonjour ${esc(firstName)},</h2>
       <p>L'établissement <strong>${esc(schoolName)}</strong> vous invite à rejoindre son espace enseignant sur EvalScol Africa.</p>
-      <p style="text-align:center;margin:32px 0"><a href="${link}" style="background:#059669;color:#fff;padding:12px 24px;border-radius:6px;text-decoration:none">Accepter l'invitation</a></p>
+      <p style="text-align:center;margin:32px 0"><a href="${esc(link)}" style="background:#059669;color:#fff;padding:12px 24px;border-radius:6px;text-decoration:none">Accepter l'invitation</a></p>
       <p>Ce lien est personnel et valable 7 jours.</p>
-      <p style="font-size:12px;color:#666">Si le bouton ne fonctionne pas, copiez ce lien : ${link}</p></div>`,
+      <p style="font-size:12px;color:#666">Si le bouton ne fonctionne pas, copiez ce lien : ${esc(link)}</p></div>`,
   });
   return !error;
 }

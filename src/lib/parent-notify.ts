@@ -2,7 +2,7 @@ import { supabase } from "@/integrations/supabase/client";
 import { FunctionsHttpError } from "@supabase/supabase-js";
 
 export type ParentNotifyPayload =
-  | { action: "report_card"; student_id: string; term_id: string; average: number; rank?: number; total?: number }
+  | { action: "report_card"; student_id: string; term_id: string }
   | { action: "absence"; student_id: string; date: string }
   | { action: "fee_reminder"; student_ids: string[] };
 

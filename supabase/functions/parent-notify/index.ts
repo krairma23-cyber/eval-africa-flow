@@ -11,9 +11,6 @@ const Body = z.discriminatedUnion("action", [
     action: z.literal("report_card"),
     student_id: z.string().uuid(),
     term_id: z.string().uuid(),
-    average: z.number().min(0).max(20),
-    rank: z.number().int().min(1).max(10000).optional(),
-    total: z.number().int().min(1).max(10000).optional(),
   }),
   z.object({ action: z.literal("absence"), student_id: z.string().uuid(), date: z.string().regex(/^\d{4}-\d{2}-\d{2}$/) }),
   z.object({ action: z.literal("fee_reminder"), student_ids: z.array(z.string().uuid()).min(1).max(500) }),
@@ -94,6 +91,11 @@ Deno.serve(async (req) => {
     }
 
     const s = students[0];
+    // Teachers may only write to parents of students they teach.
+    if (!isAdmin) {
+      const { data: teaches } = await admin.rpc("user_teaches_student_secure", { p_student_id: s.id, p_teacher_user_id: user.id });
+      if (!teaches) return json({ error: "Vous n'enseignez pas à cet élève" }, 403);
+    }
     if (!s.parent_email) return json({ error: "Aucun email parent pour cet élève", no_email: true }, 422);
 
     if (body.action === "absence") {
@@ -111,11 +113,10 @@ Deno.serve(async (req) => {
     const { data: term } = await admin.from("terms").select("name")
       .eq("id", body.term_id).eq("school_id", schoolId).maybeSingle();
     if (!term) return json({ error: "Période introuvable" }, 404);
-    const rankLine = body.rank && body.total ? `<p>Rang : <strong>${body.rank}${body.rank === 1 ? "er" : "e"}</strong> sur ${body.total} élèves.</p>` : "";
+    // No result is taken from the request: the parent reads the recorded grades in the portal.
     const ok = await send(s.parent_email, `Bulletin disponible : ${s.first_name} ${s.last_name}`,
       layout(schoolName, s.parent_name, `<p>Le bulletin de <strong>${esc(s.first_name)} ${esc(s.last_name)}</strong> pour la période <strong>${esc(term?.name ?? "en cours")}</strong> est disponible.</p>
-      <p>Moyenne générale : <strong>${body.average.toFixed(2)}/20</strong></p>${rankLine}
-      <p>Connectez-vous à votre portail parent EvalScol Africa pour consulter le détail des notes.</p>`));
+      <p>Connectez-vous à votre portail parent EvalScol Africa pour consulter la moyenne, le rang et le détail des notes.</p>`));
     return json({ success: ok, sent: ok ? 1 : 0 });
   } catch (e) {
     console.error("parent-notify error", e instanceof Error ? e.message : e);

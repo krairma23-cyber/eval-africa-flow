@@ -1,6 +1,17 @@
 import { serve } from "https://deno.land/std@0.190.0/http/server.ts";
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2.39.3";
 import { Resend } from "npm:resend@4.0.0";
+import { z } from "npm:zod@3.23.8";
+import { escapeHtml as esc, safeOrigin } from "../_shared/origins.ts";
+
+const Body = z.object({
+  student_id: z.string().uuid(),
+  school_id: z.string().uuid(),
+  parent_email: z.string().trim().toLowerCase().email().max(255),
+  parent_name: z.string().trim().max(150).optional().nullable(),
+  student_name: z.string().trim().min(1).max(200),
+});
+const oneLine = (s: string) => s.replace(/[\r\n]+/g, " ");
 
 const resend = new Resend(Deno.env.get("RESEND_API_KEY"));
 
@@ -8,15 +19,6 @@ const corsHeaders = {
   "Access-Control-Allow-Origin": "*",
   "Access-Control-Allow-Headers": "authorization, x-client-info, apikey, content-type",
 };
-
-interface CreateParentRequest {
-  student_id: string;
-  parent_name: string;
-  parent_email: string;
-  student_name: string;
-  school_name: string;
-  school_id: string;
-}
 
 function generatePassword(): string {
   const chars = "ABCDEFGHJKLMNPQRSTUVWXYZabcdefghjkmnpqrstuvwxyz23456789";
@@ -58,20 +60,19 @@ const handler = async (req: Request): Promise<Response> => {
       );
     }
 
-    const body: CreateParentRequest = await req.json();
-    const { student_id, parent_name, parent_email, student_name, school_name, school_id } = body;
-
-    // Validate required fields
-    if (!student_id || !parent_email || !student_name || !school_id) {
+    const parsed = Body.safeParse(await req.json().catch(() => null));
+    if (!parsed.success) {
       return new Response(
-        JSON.stringify({ error: "Données manquantes: student_id, parent_email, student_name et school_id sont requis" }),
+        JSON.stringify({ error: "Données invalides", details: parsed.error.flatten().fieldErrors }),
         { status: 400, headers: { ...corsHeaders, "Content-Type": "application/json" } }
       );
     }
+    const { student_id, parent_email, student_name, school_id } = parsed.data;
+    const parent_name = parsed.data.parent_name || "";
 
     // Authorization: caller must be an admin AND belong to the target school
-    const { data: isAdmin } = await supabaseAdmin.rpc('has_role', {
-      _user_id: caller.id, _role: 'admin'
+    const { data: isAdmin } = await supabaseAdmin.rpc('is_school_admin', {
+      p_school_id: school_id, p_user_id: caller.id
     });
     if (!isAdmin) {
       return new Response(
@@ -96,6 +97,11 @@ const handler = async (req: Request): Promise<Response> => {
         { status: 403, headers: { ...corsHeaders, "Content-Type": "application/json" } }
       );
     }
+
+    // The school name shown in the email comes from the database, never from the request.
+    const { data: schoolRow } = await supabaseAdmin
+      .from('schools').select('name').eq('id', school_id).maybeSingle();
+    const school_name = schoolRow?.name || "votre école";
 
     // Check if user already exists — direct lookup (no pagination issues)
     let existingUser: { id: string } | null = null;
@@ -182,7 +188,7 @@ const handler = async (req: Request): Promise<Response> => {
     // Send welcome email with a single-use activation link (never the password)
     let activationLink: string | null = null;
     if (isNewUser) {
-      const origin = req.headers.get("origin") || "https://evalscol-africa.lovable.app";
+      const origin = safeOrigin(req.headers.get("origin"));
       const { data: linkData, error: linkError } = await supabaseAdmin.auth.admin.generateLink({
         type: "recovery",
         email: parent_email,
@@ -218,17 +224,17 @@ const handler = async (req: Request): Promise<Response> => {
               </div>
               <div class="content">
                 <h2>Bienvenue sur le Portail Parent !</h2>
-                <p>Cher(e) <strong>${parent_name || "Parent"}</strong>,</p>
-                <p>L'école <strong>${school_name || "votre école"}</strong> vous donne accès au portail parent EvalScol pour suivre la scolarité de <strong>${student_name}</strong>.</p>
+                <p>Cher(e) <strong>${esc(parent_name || "Parent")}</strong>,</p>
+                <p>L'école <strong>${esc(school_name)}</strong> vous donne accès au portail parent EvalScol pour suivre la scolarité de <strong>${esc(student_name)}</strong>.</p>
                 
                 <div class="credentials">
                   <h3 style="margin-top: 0;">📋 Votre identifiant</h3>
-                  <p><strong>Email :</strong> ${parent_email}</p>
+                  <p><strong>Email :</strong> ${esc(parent_email)}</p>
                   <p>Cliquez sur le bouton ci-dessous pour choisir votre mot de passe et activer votre compte.</p>
                 </div>
 
                 <div style="text-align: center;">
-                  <a href="${portalUrl}" class="button">
+                  <a href="${esc(portalUrl)}" class="button">
                     🔑 Activer mon compte
                   </a>
                 </div>
@@ -260,7 +266,7 @@ const handler = async (req: Request): Promise<Response> => {
         const { error: emailError } = await resend.emails.send({
           from: "EvalScol Africa <support@siteteck.com>",
           to: [parent_email],
-          subject: `🎓 Accès Portail Parent - ${student_name} - ${school_name || "EvalScol"}`,
+          subject: oneLine(`🎓 Accès Portail Parent - ${student_name} - ${school_name}`),
           html: emailHtml,
         });
 

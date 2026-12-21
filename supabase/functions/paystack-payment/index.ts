@@ -1,6 +1,8 @@
 import { serve } from "https://deno.land/std@0.168.0/http/server.ts";
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2.57.4";
 import { z } from "https://deno.land/x/zod@v3.22.4/mod.ts";
+import { safeOrigin, trustedOrigin } from "../_shared/origins.ts";
+import { newPaymentReference } from "../_shared/payref.ts";
 
 const corsHeaders = {
   'Access-Control-Allow-Origin': '*',
@@ -100,17 +102,8 @@ serve(async (req) => {
     }
 
     // Only redirect back to our own sites after payment.
-    const ALLOWED_HOSTS = ['evalscolafrica.siteteck.com', 'evalscol-africa.lovable.app', 'localhost'];
-    const isAllowedUrl = (u?: string | null) => {
-      if (!u) return false;
-      try {
-        const h = new URL(u).hostname;
-        return ALLOWED_HOSTS.includes(h) || h.endsWith('.lovable.app') || h.endsWith('.lovableproject.com');
-      } catch { return false; }
-    };
-    const origin = req.headers.get('origin');
-    const safeCallback = isAllowedUrl(callback_url) ? callback_url
-      : `${isAllowedUrl(origin) ? origin : 'https://evalscolafrica.siteteck.com'}/payment-callback`;
+    const safeCallback = trustedOrigin(callback_url) ? callback_url
+      : `${safeOrigin(req.headers.get('origin'))}/payment-callback`;
 
     // Initialize payment with Paystack
     // For XOF (West African CFA franc), Paystack expects amounts in kobo (minor units)
@@ -121,6 +114,7 @@ serve(async (req) => {
       email,
       amount: amountInKobo,
       currency: 'XOF',
+      reference: await newPaymentReference(user.id),
       callback_url: safeCallback,
       channels: ['card', 'mobile_money'], // Enable cards and mobile money (Orange, MTN, Moov)
       metadata: {

@@ -1,6 +1,7 @@
 import { serve } from "https://deno.land/std@0.168.0/http/server.ts";
 import { createClient } from 'https://esm.sh/@supabase/supabase-js@2.57.4';
 import { z } from "https://deno.land/x/zod@v3.22.4/mod.ts";
+import { ownsPaymentReference } from "../_shared/payref.ts";
 
 const corsHeaders = {
   'Access-Control-Allow-Origin': '*',
@@ -67,6 +68,13 @@ serve(async (req) => {
     }
 
     const { reference } = validated;
+
+    // Only the account that started this payment may ask about it (checked before contacting Paystack).
+    if (!(await ownsPaymentReference(reference, caller.id))) {
+      return new Response(JSON.stringify({ error: 'Payment not found' }), {
+        status: 404, headers: { ...corsHeaders, 'Content-Type': 'application/json' }
+      });
+    }
 
     // Idempotency: refuse to re-apply a reference that has already been processed
     const { data: existingTx } = await supabase

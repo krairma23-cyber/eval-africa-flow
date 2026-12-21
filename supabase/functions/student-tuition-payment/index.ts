@@ -1,6 +1,7 @@
 import { serve } from "https://deno.land/std@0.168.0/http/server.ts";
 import { createClient } from 'https://esm.sh/@supabase/supabase-js@2.57.4';
 import { z } from "https://deno.land/x/zod@v3.22.4/mod.ts";
+import { newPaymentReference } from "../_shared/payref.ts";
 
 const corsHeaders = {
   'Access-Control-Allow-Origin': '*',
@@ -132,6 +133,7 @@ serve(async (req) => {
       email: parent_email,
       amount: amountInKobo,
       currency: 'XOF',
+      reference: await newPaymentReference(caller.id),
       callback_url: safeCallback,
       metadata: {
         student_id: student_id,

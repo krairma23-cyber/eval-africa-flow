@@ -4032,6 +4032,10 @@ export type Database = {
         }
         Returns: string
       }
+      current_verified_email: {
+        Args: Record<PropertyKey, never>
+        Returns: string
+      }
       decrypt_sensitive_data: {
         Args: { p_encrypted_data: string; p_key_name?: string }
         Returns: string
