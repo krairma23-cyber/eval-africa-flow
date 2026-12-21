@@ -59,7 +59,7 @@ BEGIN
     SELECT a.classroom_subject_id, a.term_id INTO cs, tm FROM public.assessments a JOIN public.assessment_results ar ON ar.assessment_id=a.id WHERE ar.id=r.id;
     BEGIN
       INSERT INTO public.assessments(classroom_subject_id, term_id, title, max_score, assessment_date)
-      VALUES (cs, tm, 'Contrôle automatique', 100000, current_date);
+      VALUES (cs, tm, 'Contrôle automatique', 500, current_date);
       RAISE EXCEPTION USING ERRCODE='Z0002', MESSAGE='Absurd maximum score accepted';
     EXCEPTION WHEN SQLSTATE '22023' THEN NULL;
     END;
