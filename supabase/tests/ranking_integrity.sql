@@ -46,7 +46,7 @@ BEGIN
       WHERE t.school_id=r.school_id AND t.term_number=r.term_number
         AND t.academic_year_id IN (SELECT ay.id FROM public.academic_years ay WHERE ay.name=(SELECT academic_year_name FROM public.calculate_school_excellence(r.term_number) LIMIT 1))
       GROUP BY t.id) x;
-    UPDATE public.enrollments e SET status='inactive' FROM public.students s WHERE s.id=e.student_id AND s.school_id=r.school_id;
+    UPDATE public.enrollments e SET status='withdrawn' FROM public.students s WHERE s.id=e.student_id AND s.school_id=r.school_id;
     SELECT expected_reports INTO expected_after FROM public.calculate_school_excellence(r.term_number) WHERE school_id=r.school_id;
     IF r.term_number < 3 AND coalesce(expected_after,0) < coalesce(graded,0) THEN
       RAISE EXCEPTION USING ERRCODE='Z0002', MESSAGE=format('Hidden enrollments lowered expected reports (%s < %s)', expected_after, graded);
