@@ -14,3 +14,4 @@
 - Paystack references are issued by `_shared/payref.ts` (signed for the initiating account) and checked before any Paystack verify call — why: users must not query payments they did not start.
 - Role-check SQL functions (`has_role`, `is_school_admin`, …) answer only about the caller unless run by a super admin or the server — why: roles of other accounts are private.
 - Parent access in RLS uses `parent_user_id` or `current_verified_email()`, never the raw JWT email — why: an unconfirmed address proves nothing.
+- The excellence ranking reads each grade at its first recorded value (`grade_audit_log`) and counts every graded student as an expected report card; assessments are written only by school staff (`is_school_staff`) with validated values (`supabase/tests/ranking_integrity.sql`) — why: a school must not raise its public rank by editing its own records.
