@@ -4452,6 +4452,7 @@ export type Database = {
         Args: { p_school_id: string; p_user_id?: string }
         Returns: boolean
       }
+      is_school_staff: { Args: { _school_id: string }; Returns: boolean }
       is_super_admin: { Args: { _user_id: string }; Returns: boolean }
       is_teacher: { Args: { p_user_id?: string }; Returns: boolean }
       is_user_admin: { Args: { check_user_id?: string }; Returns: boolean }
